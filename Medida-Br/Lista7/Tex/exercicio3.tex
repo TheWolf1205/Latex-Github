@@ -1,0 +1,47 @@
+\begin{homeworkProblem}[3]
+  Seja $f$ uma função não negativa e localmente integrável em $\mathbb{R}^{n}$. Mostre que $\mu(A)=\int_{A}f\,dm$ define uma medida regular em $\mathbb{R}^{n}$.
+  \begin{solution}
+  \begin{itemize}
+    \item É claro que se $K$ é um conjunto compacto, temos que como $f\in L^{1}_{loc}(\mathbb{R}^{n})$ e $f$ é não negativa, então
+      \begin{align*}
+        \mu(K)=\int_{K}f\,dm=\int_{K}|f|\,dm<+\infty.
+      \end{align*}
+    \item Suponha $A$ limitado, logo, temos que existe uma bola aberta $V$ tal que $A\subseteq V$. Segue-se que, $\overline{V}$ é compacto e portanto $f\in L^{1}(\overline{V})$, logo usando o exercício $5.b)$ da lista $2$ temos que dado $\epsilon>0$, existe $\delta>0$ tal que se $E\subseteq V$ e $m(E)<\delta$, então
+    \begin{equation}\label{eq:3-5b}
+      \int_{E}f\,dm<\epsilon.
+    \end{equation}
+    Por outro lado, note que como $m$ é regular, temos que dado $\delta>0$ existe um aberto $W$ tal que 
+    \begin{align*}
+      m(W) < m(A)+\delta.
+    \end{align*}
+    Logo, tomando $U=V\cap W$, temos que $A\subseteq U\subseteq V$, $m(U)\leq m(W)< m(A)+\delta$ e portanto $m(U\setminus A)< \delta$, assim usando que $f$ é não negativa e \eqref{eq:3-5b} obtemos que
+    \begin{align*}
+      \mu(U)-\mu(A)=\int_{U}f\,dm-\int_{A}f\,dm=\int_{U\setminus A}f\,dm<\epsilon.
+    \end{align*}
+    O que nos permite garantir que
+    \begin{align*}
+      \mu(A)=\inf\left\{ \mu(U):U\supseteq A,\text{com $U$ aberto} \right\}.
+    \end{align*}
+    Agora, suponha $A$ não limitado e considere a sequência $\left\{ A_k \right\}_{k\in\mathbb{Z}^{+}}\subseteq\cali{B}_{\mathbb{R}^{n}}$ dada por
+    \begin{align*}
+      A_k=A\cap B(0,k),\quad\text{ com }k\in\mathbb{Z}^{+}.
+    \end{align*}
+    Logo usando que o Teorema vale para conjuntos limitados temos que dado $\frac{\epsilon}{2^{k}}>0$ existe $U_k$ aberto limitado tal que $A_k\subseteq U_k$ e 
+    \begin{equation}\label{eq:3-casok}
+      \mu(U_k)-\mu(A_k)=\mu(U_k\setminus A_k)<\frac{\epsilon}{2^{k}}.
+    \end{equation}
+    Logo, note que se definimos $U=\bigcup_{k\in\mathbb{Z}^{+}}U_k$, temos que $U$ é aberto, $A\subseteq U$ e usando \eqref{eq:3-casok} obtemos que
+    \begin{align*}
+      \mu(U)-\mu(A)=\mu(U\setminus A)
+      \leq \mu\left( \bigcup_{k\in\mathbb{Z}^{+}}U_k\setminus A_k \right)
+      \leq \sum_{k\in\mathbb{Z}^{+}}m(U_k\setminus A_k)
+      < \sum_{k\in\mathbb{Z}^{+}}\frac{\epsilon}{2^{k}}=\epsilon.
+    \end{align*}
+    O que nos permite concluir que
+    \begin{align*}
+      \mu(A)=\inf\left\{ \mu(U):U\supseteq A,\text{com $U$ aberto} \right\}.
+    \end{align*}
+  \end{itemize}
+  Assim, podemos afirmar que $\mu$ é uma medida regular em $\mathbb{R}^{n}$. 
+  \end{solution}
+\end{homeworkProblem}

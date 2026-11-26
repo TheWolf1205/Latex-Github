@@ -1,0 +1,40 @@
+\begin{homeworkProblem}[4]
+  Sejam $f,g:\mathbb{R}\to\mathbb{C}$ funções Borel-mensuráveis.
+  \begin{enumerate}[a)]
+    \item Mostre que $(x,y)\mapsto f(x)g(y)$ define uma função Borel-mensurável em $\mathbb{R}^2$.
+    \item Mostre que $(x,y)\mapsto f(x-y)g(y)$ define uma função Borel-mensurável em $\mathbb{R}^2$.
+    \item Se $f,g$ são Lebesgue-integráveis, então
+      \begin{align*}
+        f*g(x)=\int f(x-y)g(y)\,dy
+      \end{align*}
+      está definida para quase todo $x\in\mathbb{R}$ e
+      \begin{align*}
+        \norm{f*g}_1\leq \norm{f}_1\norm{g}_1.   
+      \end{align*}
+  \end{enumerate}
+  \begin{solution}
+  \begin{enumerate}[a)]
+    \item Note que a função $h:\mathbb{R}^{2}\to\mathbb{C}$ dada por $h(x,y)=xy$ é contínua, logo como $f$ e $g$ são mensuráveis e a função $I(x,y)=(x,y)$ é contínua, temos que $h\circ I\circ(f,g)(x,y)=f(x)g(y)$ é uma função mensurável.
+    \item Note que como a função $h:\mathbb{R}^{2}\to\mathbb{R}^{2}$ dada por $h(x,y)=(x-y,y)$ é contínua e o mapa $(x,y)\mapsto f(x)g(y)$ é mensurável, então temos que $fg\circ h(x,y)=f(x-y)g(y)$ é mensurável.
+    \item Vamos ver que $f\ast g\in L^1$, logo isto implica que ela está definida para quase todo $x\in\mathbb{R}$.\\
+      Note que como $|f(x-y)g(y)|$ é mensurável e não negativa, usando o Teorema de Tonelli temos que
+      \begin{align*}
+        \norm{f\ast g}_{1}=\int_{\mathbb{R}}\left| f\ast g(x) \right|\,dx\leq \int_{\mathbb{R}}\left| \int_{\mathbb{R}}f(x-y)g(y)\,dy \right|\,dx
+        \leq& \int_{\mathbb{R}}\int_{\mathbb{R}}|f(x-y)g(y)|\,dy\,dx\\
+        \leq& \int_{\mathbb{R}}\int_{\mathbb{R}}|f(x-y)g(y)|\,dx\,dy\\
+        \leq&\int_{\mathbb{R}}\norm{f(\cdot-y)}_1|g(y)|\,dy.
+      \end{align*}
+      Mas note que dado $y\in\mathbb{R}$ e usando que a medida de Lebesgue é invariante baixo traslações temos que
+      \begin{align*}
+        \norm{f(\cdot-y)}_1=&\sup\left\{ \sum_{i=1}^{k}a_im(A_i):0\leq a_i\leq |f(x-y)|,\text{ com }x\in A_i \right\}\\
+        =&\sup\left\{ \sum_{i=1}^{k}a_im(A_i^{y}):0\leq a_i\leq |f(x)|,\text{ com }x\in A_i^{y}  \right\}\\
+        =&\norm{f}_1.
+      \end{align*}
+      Onde $A_i^{y}=\left\{ x-y:x\in A_i \right\}$ para todo $y\in\mathbb{R}$. Portanto, temos que
+      \begin{align*}
+        \norm{f\ast g}_1\leq \int_{\mathbb{R}}\norm{f(\cdot-y)}_1|g(y)|\,dy\leq \int_{\mathbb{R}}\norm{f}_1|g(y)|\,dy\leq \norm{f}_1\norm{g}_1.
+      \end{align*}
+      O que conclui a desigualdade esperada e que $f\ast g\in L^{1}$, logo podemos garantir que $f\ast g(x)$ está bem definida para quase todo $x\in\mathbb{R}$. 
+  \end{enumerate}  
+  \end{solution}
+\end{homeworkProblem}

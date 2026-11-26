@@ -1,0 +1,53 @@
+\begin{homeworkProblem}[1]
+  Seja $\mu$ uma medida de Borel em $\mathbb{R}^{n}$ tal que $\mu(K)<+\infty$ para todo compacto $K$.
+  \begin{enumerate}[a)]
+    \item Dados $x\in\mathbb{R}^{n}$, $r>0$ e uma sequência $\{x_k\}_{k\in\mathbb{Z}^{+}}$ convergindo para $x$, mostre que 
+      \begin{align*}
+        \limsup_{k \to \infty}\chi_{B(x_k,r)}(y)\leq \chi_{B(x,r)}(y),\quad \text{para quase todo }y\in\mathbb{R}^{n}.
+      \end{align*}
+    \item Conclua que $\limsup_{k\to\infty}\mu(B(x_k,r))\leq\mu(B(x,r))$ e que a função definida por $x\mapsto \mu(B(x,r))$ é Borel-mensurável. 
+  \end{enumerate}
+  \begin{solution}
+  \begin{enumerate}[a)]
+    \item Note que como $x_k\to x$, temos que dado $l\in\mathbb{Z}^{+}$, temos que existe $N_l\in\mathbb{Z}^{+}$ tal que se $n\geq N_l$, então $|x-x_n|<\frac{1}{l}$, isto é que $x_n\in B\left( x,\frac{1}{l} \right)$.\\
+    Suponha $l>\frac{1}{r}$, logo temos que se $k\geq N_l$, então
+      \begin{align*}
+        \sup_{n\geq k}\chi_{B(x_n,r)}(y)\leq \chi_{B\left(x,r+\frac{1}{l}\right)}(y).
+      \end{align*}
+      Pelo que temos que
+      \begin{align*}
+        \limsup_{k \to \infty}\chi_{B(x_k,r)}(y)=\lim_{k \to \infty}\sup_{n\geq k}\chi_{B(y_n,r)}(y)\leq \lim_{l \to \infty}\chi_{B\left( x,r+\frac{1}{l} \right)}(y)=\chi_{B[x,r]}(y).
+      \end{align*}
+      Logo se $y\in\mathbb{R}^{n}\setminus \{y\in\mathbb{R}^{n}:|x-y|=r\}$, temos que
+      \begin{align*}
+        \limsup_{k \to \infty}\chi_{B(x_k,r)}(y)\leq \chi_{B[x,r]}(y)\leq  \chi_{B(x,r)}(y).
+      \end{align*}
+      O que mostra a desigualdade para quase todo $y\in\mathbb{R}^{n}$.
+    \item Note que definindo $f_k=\sup_{n\geq k}\chi_{B(x_n,r)}$ temos que $f_k$ é $M^{+}(\mathbb{R}^{n},\cali{B}_{\mathbb{R}^{n}})$. Além disso, suponha $k$ suficientemente grande, tal que $|x_k-x|<r$, isto é, que $x_k\in B(x,r)$. Logo, note que $f_k\leq \chi_{B[x,2r]}$ para todo $k$ suficientemente grande, depoiss como $B[x,2r]$ é compácto, temos que $\mu(B[x,2r])<+\infty$. Portanto, como $f_k\to \limsup_{k \to \infty}\chi_{B(x,r)}$ e usando o Teorema da convergência dominada, temos que
+      \begin{align*}
+        \limsup_{k \to \infty}\mu(B(x_k,r))=\lim_{k \to \infty}\sup_{n\geq k}\int_{\mathbb{R}^{n}}\chi_{B(x_n,r)}\,d\mu
+        \leq& \lim_{k \to \infty}\int_{\mathbb{R}^{n}}\sup_{n\geq k}\chi_{B(x_n,r)}\,d\mu\\
+        \leq& \lim_{k \to \infty}\int_{\mathbb{R}^{n}}f_k\,d\mu\\
+        \leq& \int_{\mathbb{R}^{n}}\lim_{k \to \infty}f_k\,d\mu\\
+        \leq& \int_{\mathbb{R}^{n}}\limsup_{k \to \infty}\chi_{B(x_n,r)}\,d\mu\\
+        \leq& \int_{\mathbb{R}^{n}}\chi_{B(x,r)}\,d\mu\\
+        \leq& \mu(B(x,r)).
+      \end{align*}
+      Agora, vamos mostrar que a função dada por $x\mapsto \mu(B(x,r))$ é Borel-mensurável, para isso, vamos mostrar que o conjunto $F_{\alpha}=\left\{ x\in\mathbb{R}^{n}:\mu(B(x,r))>\alpha \right\}$ é fechado.\\
+      Seja $\{x_k\}_{k\in\mathbb{Z}^{+}}\subseteq F_{\alpha}$ uma sequência de Cauchy. Note que como $\left\{ x_k \right\}_{k\in\mathbb{Z}^{+}}\subseteq \mathbb{R}^{n}$ é uma sequência de Cauchy e $\mathbb{R}^{n}$ é completo, temos que existe $y\in\mathbb{R}^{n}$ tal que $x_k\to y$ quando $k\to\infty$. Logo, vamos ver que $y\in F_{\alpha}$.\\
+      Note que dado $k\in\mathbb{Z}^{+}$ temos que
+      \begin{align*}
+        \sup_{n\geq k}\mu(B(x_n,r))\geq \mu(B(x_k,r)),\quad\text{para todo }k\in\mathbb{Z}^{+}.
+      \end{align*}
+      Segue-se que, usando a desigualdade mostrada anteriormente e que $\mu(B(x_k,r))>\alpha$ para todo $k\in\mathbb{Z}^{+}$, temos que
+      \begin{align*}
+        \mu(B(y,r))\geq \limsup_{k \to \infty}\mu(B(x_k,r))
+        \geq \lim_{k \to \infty}\sup_{n\geq k}\mu(B(x_n,r))
+        \geq \lim_{k \to \infty}\mu(B(x_k,r))
+        > \lim_{k \to \infty}\alpha
+        =\alpha.
+      \end{align*}
+      Logo $y\in F_{\alpha}$ o que implica que $F_{\alpha}$ é fechado e portanto Boreliano. Portanto, temos que a função dada por $x\mapsto\mu(B(x,r))$ é Borel-mensurável. 
+  \end{enumerate} 
+  \end{solution}
+\end{homeworkProblem}

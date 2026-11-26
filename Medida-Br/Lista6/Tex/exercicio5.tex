@@ -1,0 +1,33 @@
+\begin{homeworkProblem}[5]
+  Considere a medida de Lebesgue $m$ na reta real. Defina a transformada de Fourier de uma função $f\in L^1$ como
+  \begin{align*}    
+    \hat{f}(\xi)=\int f(x)e^{-2\pi ix\xi}\,dx,\quad \xi\in\mathbb{R}.
+  \end{align*}
+  Se $f,g\in L^1$, mostre que
+  \begin{align*}  
+    \hat{f*g}=\hat{f}\cdot\hat{g}.
+  \end{align*}
+  \begin{solution}
+    Note que definindo $F(x,y)=f(x-y)g(y)e^{-2\pi ix\xi}$ temos que usando Tonelli e o exercício $5$ se satisfaz que
+    \begin{align*}
+      \int_{\mathbb{R}^{2}}|F(x,y)|\,dxy=\int_{\mathbb{R}^{2}}|f(x-y)g(y)e^{-2\pi ix\xi}|\,dxy=\int_{\mathbb{R}^{2}}|f(x-y)g(y)|\,dxy\leq \norm{f}_1\norm{g}_1.
+    \end{align*}
+    Pelo que podemos garantir que $F\in L^{1}(\mathbb{R}^{2})$, portanto, usando o Teorema de Fubini, temos que
+    \begin{align*}
+      \hat{f\ast g}(\xi)=\int_{\mathbb{R}}f\ast g(x)e^{-2\pi ix\xi}\,dx
+      =&\int_{\mathbb{R}}\int_{\mathbb{R}}f(x-y)g(y)e^{-2\pi ix\xi}\,dy\,dx\\
+      =&\int_{\mathbb{R}}\int_{\mathbb{R}}f(x-y)g(y)e^{-2\pi ix\xi}\,dx\,dy\\
+      =&\int_{\mathbb{R}}g(y)\int_{\mathbb{R}}f(x-y)e^{-2\pi ix\xi}\,dy\,dx\\
+      =&\int_{\mathbb{R}}g(y)e^{-2\pi iy\xi}\int_{\mathbb{R}}f(x-y)e^{-2\pi i(x-y)\xi}\,dx\,dy.
+    \end{align*}
+    Similarmente ao exercício $5$ nos podemos verificar que a traslação $x-y$ cumpre que para todo $y\in\mathbb{R}$ se satisfaz que
+    \begin{align*}
+      \int_{\mathbb{R}}f(x-y)e^{-2\pi i(x-y)\xi}\,d\xi=\int_{\mathbb{R}}f(x)e^{-2\pi ix\xi}\,dx=\hat{f}(\xi).
+    \end{align*}
+    Pelo que temos que
+    \begin{align*}
+      \hat{f\ast}(\xi)=\int_{\mathbb{R}}g(y)e^{-2\pi y\xi}\int_{\mathbb{R}}f(x-y)e^{-2\pi i(x-y)\xi}\,dx\,dy=\int_{\mathbb{R}}\hat{f}(\xi)g(y)e^{-2\pi iy\xi}\,dy=\hat{f}(\xi)\hat{g}(\xi).
+    \end{align*}
+    O que nos permite concluir o exercício.
+  \end{solution}
+\end{homeworkProblem}

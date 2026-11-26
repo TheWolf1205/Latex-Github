@@ -4,10 +4,11 @@
     \theta^{\prime\prime}+c\theta^{\prime}+\sen(\theta)=0,\quad c>0.
   \end{equation}
   A qual modela o pêndulo amortecido, onde $\theta$ é o angulo do pêndulo e $c$ é o amortecimento.\\
+  \pause
   Note que fazendo $\omega=\theta^{\prime}$, temos que a EDO \eqref{eq:edo-geral} se pode escrever como o seguinte sistema autónomo
   \begin{equation}\label{eq:edo-sistema}
     \begin{cases}
-      \theta^{\prime}=\omega, \text{,} \\
+      \theta^{\prime}=\omega\text{,} \\
       \omega^{\prime}=-\sen(\theta)-c\omega.
     \end{cases}
   \end{equation}
@@ -24,6 +25,7 @@
       0
     \end{pmatrix}.
   \end{align*}
+  \pause
   Nos temos que $p$ é singularidade se $p=(k\pi,0)$ com $k\in\mathbb{Z}$.\\
   \begin{center}
     \includegraphics[scale=0.4]{figuras/pendulo.png}
@@ -50,14 +52,16 @@
         -1 & -c
       \end{pmatrix},
     \end{align*}
+    \pause
     onde os autovalores são
     \begin{align*}
       \lambda_{\pm}=\frac{-c\pm\sqrt{c^2-4}}{2}.
     \end{align*}
-    Neste caso, considerando $c>0$ temos que $Re \lambda_{\pm}<0$, pelo que temos que $p_0$ é um ponto singular hiperbólico. Portanto, usando o Teorema de Hartman-Grobman temos que existe $h:V\to W$ tal que
+    Neste caso, considerando $c>0$ temos que $Re \lambda_{\pm}<0$, pelo que temos que $p_0$ é um ponto singular hiperbólico.\pause\,Portanto, usando o Teorema de Hartman-Grobman temos que existe $h:V\to W$ tal que
     \begin{align*}
       h(\phi_t(x))=e^{tA_0}h(x).
     \end{align*}
+    \pause
     Logo, podemos garantir que $p_0$ é uma singularidade assintoticamente estável no sistema não linear.\\
 \end{frame}
 
@@ -77,14 +81,16 @@
         1 & -c
       \end{pmatrix},
     \end{align*}
+    \pause
     onde os autovalores são
     \begin{align*}
       \lambda_{\pm}=\frac{-c\pm\sqrt{c^2+4}}{2}.
     \end{align*}
-    Neste caso, $c<\sqrt{c^{2}+4}$, logo temos que $\lambda_{+}>0$ e $\lambda_{-}<0$, pelo que temos que $p_1$ é um ponto singular hiperbólico. Portanto, usando o Teorema de Hartman-Grobman temos que existe $h:V\to W$ tal que
+    Neste caso, $c<\sqrt{c^{2}+4}$, logo temos que $\lambda_{+}>0$ e $\lambda_{-}<0$, pelo que temos que $p_1$ é um ponto singular hiperbólico.\pause\, Portanto, usando o Teorema de Hartman-Grobman temos que existe $h:V\to W$ tal que
     \begin{align*}
       h(\phi_t(x))=e^{tA_0}h(x).
     \end{align*}
+    \pause
     Logo, podemos garantir que $p_1$ é uma singularidade instável no sistema não linear.
 \end{frame}
 

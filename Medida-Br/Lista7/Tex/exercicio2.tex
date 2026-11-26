@@ -1,0 +1,18 @@
+\begin{homeworkProblem}[2]
+  Se $f$ é localmente integrável, mostre que todo ponto de continuidade de $f$ também é ponto de Lebesgue de $f$.
+  \begin{solution}
+    Seja $x\in\mathbb{R}^{n}$ ponto de continuidade de $f$, isto é, que dado $\epsilon>0$ existe $r>0$ tal que se $y\in\mathbb{R}^{n}$ satisfaz que $|y-x|<r$, isto é, que $y\in B(x,r)$, então
+    \begin{equation}\label{eq:2-continuidade}
+      |f(y)-f(x)|<\epsilon.
+    \end{equation}
+    Logo, usando \eqref{eq:2-continuidade} temos que
+    \begin{align*}
+      \frac{1}{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy\leq \frac{1}{m(B(x,r))}\int_{B(x,r)}\epsilon\,dy\leq \frac{m(B(x,r))}{m(B(x,r))}\epsilon\leq\epsilon.
+    \end{align*}
+    Pelo que podemos garantir que
+    \begin{equation}\label{eq:2-lebesgue}
+      \lim_{r \to 0}\frac{1}{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0.
+    \end{equation}
+    Logo, como $f\in L^{1}_{loc}$, \eqref{eq:2-lebesgue} nos permite concluir que $x$ é ponto de Lebesgue de $f$.
+  \end{solution}
+\end{homeworkProblem}

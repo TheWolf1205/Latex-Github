@@ -1,0 +1,59 @@
+\begin{homeworkProblem}[6]
+  De exemplos de
+  \begin{enumerate}[a)]
+    \item uma função contínua que não é de variação limitada em $[0,1]$.
+    \item uma função que tem variação limitada em todo intervalo limitado $[a,b]$ mas não em $\mathbb{R}$. 
+  \end{enumerate}
+  \begin{solution}
+  \begin{enumerate}[a)]
+    \item Considere $f:[0,1]\to\mathbb{R}$ dada por
+      \begin{align*}
+        f(x)=\begin{cases}
+          x\cos\left( \frac{\pi}{2x} \right), &\text{ se } x\neq 0 \text{,} \\
+          0, &\text{ no outro caso }.
+        \end{cases}
+      \end{align*}
+      é fácil verificar que $f\in C([0,1])$.\\
+      Vamos ver que $f$ não é de variação limitada, considere a partição de $[0,1]$ dada por
+      \begin{align*}
+        P=\left\{ 0,\frac{1}{2n},\frac{1}{2n-1},\cdots,\frac{1}{3},\frac{1}{2},1 \right\}.
+      \end{align*}
+      Note que dado $j\in\left\{ 1,\cdots,2n \right\}$, temos que $\frac{1}{2n+1-j}=x_j\in P$ e portanto temos que
+      \begin{align*}
+        |f(x_j)-f(x_{j-1})|=&\left|x_j\cos\left( \frac{\pi}{2x_j}\right)-x_{j-1}\cos\left( \frac{\pi}{2x_{j-1}} \right)\right|\\
+        =&\left|x_j\cos\left( \frac{\pi}{2}(2n+1-j)\right)-x_{j-1}\cos\left( \frac{\pi}{2}(2n+1-(j-1)) \right)\right|\\
+        =&\frac{\delta_{j=2k+1}}{2n+1-j}+\frac{\delta_{j=2k}}{2n+2-j}.
+      \end{align*}
+      Assim, podemos verificar que
+      \begin{align*}
+        \sum_{j=1}^{2n}\left| f(x_j)-f(x_{j-1}) \right|=&\frac{1}{2n}+\sum_{j=2}^{2n}\frac{\delta_{j=2k+1}}{2n+1-j}-\frac{\delta_{j=2k}}{2n+2-j}\\
+        =&\frac{1}{2n}+\frac{1}{2n}+\frac{1}{2n-2}+\frac{1}{2n-2}+\cdots+\frac{1}{2}+\frac{1}{2}\\
+        =&\frac{1}{n}+\frac{1}{n-1}+\cdots+1\\
+        =&\sum_{j=1}^{n}\frac{1}{j}.
+      \end{align*}
+      Logo, temos que
+      \begin{align*}
+        \sup_{n\in\mathbb{Z}^{+}}\sum_{j=1}^{n}\frac{1}{j}=&\sup_{n\in\mathbb{Z}^{+}}\sum_{j=1}^{2n}|f(x_j)-f(x_{j-1})|\\
+        \leq&\sup\left\{ \sum_{j=1}^{n}|f(x_j)-f(x_{j-1})|:0\leq x_0<x_1<\cdots<x_n=1 \right\}\\
+        \leq&T_{f}(1).
+      \end{align*}
+      Pelo que podemos garantir que $T_f(1)=+\infty$, isto é, que $f$ não tem variação limitada.
+    \item Seja $f:\mathbb{R}\to\mathbb{R}$ dada por $f(x)=x$.\\
+      Note que dada uma partição $a=x_0<x_1<\cdots<x_n=b$, temos que
+      \begin{align*}
+        \sum_{j=1}^{n}|f(x_j)-f(x_{j-1})|=\sum_{j=1}^{n}x_j-x_{j-1}=b-a<+\infty.
+      \end{align*}
+      Logo temos que para todo intervalo limitado $[a,b]$ se cumpre que 
+      \begin{align*}
+        T_{f}([a,b])=\sup\left\{ \sum_{j=1}^{n}|f(x_j)-f(x_{j-1})| \right\}=b-a<+\infty.
+      \end{align*}
+      Pelo que temos que $f$ tem variação limitada em todo intervalo limitado $[a,b]$.\\
+      Agora, vamos ver que $f$ não é de variação limitada no $\mathbb{R}$.\\
+      Note que, pelo que vimos anteriormente no intervalo fechado $[0,x]$ temos que $T_f([0,x])=x$, logo
+      \begin{align*}
+        +\infty=\lim_{x \to \infty}x=\lim_{x \to \infty}T_f([0,x])\leq \lim_{x \to \infty}T_{f}(x).
+      \end{align*}
+      Pelo que temos que $f$ não tem variação limitada no $\mathbb{R}$. 
+  \end{enumerate} 
+  \end{solution}
+\end{homeworkProblem}

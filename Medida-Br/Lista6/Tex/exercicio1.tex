@@ -1,0 +1,55 @@
+\begin{homeworkProblem}[1]
+  Dê exemplos mostrando que:
+  \begin{enumerate}[a)]
+    \item a conclusão do Teorema de Tonelli pode não valer se as medidas envolvidas não forem $\sigma$-finitas;
+    \item a conclusão do Teorema de Fubini pode não valer se o integrando não for integrável com respeito à medida produto.
+  \end{enumerate}
+  \begin{solution}
+  \begin{enumerate}[a)]
+    \item Considere $F:[0,1]\to\mathbb{R}^{2}$ dada por $F(x,y)=\delta_{x=y}(x,y)$ e suponha $\mu$ a medida de Lebesgue no $\cali{B}_{[0,1]}$ e $\nu$ dada por $\nu(A)=\left| A \right|$ (a medida contadora).\\
+    Note que
+    \begin{align*}
+      f(x)=\int_{0}^{1}F_x\,d\nu=\int_{0}^{1}\delta_{x=y}(x,y)\,d\nu(y)=\int_{0}^{1}\delta_{\left\{ x \right\}}(y)\,d\nu(y)=1,\quad\text{para todo }x\in\mathbb{R}.
+    \end{align*}
+    Por outro lado,
+    \begin{align*}
+      g(y)=\int_{0}^{1}F^y\,d\mu=\int_{0}^{1}\delta_{x=y}(x,y)\,d\mu(x)=\int_{0}^{1}\delta_{\left\{ y \right\}}(x)\,d\mu(x)=0,\quad\text{para todo }y\in\mathbb{R}.
+    \end{align*}
+    Assim, temos que
+    \begin{align*}
+      1=\int_{0}^{1}f\,d\mu\neq \int_{0}^{1}\,d\nu=0.
+    \end{align*}
+  \item Considere $F(x,y):(\mathbb{Z}^{+})^2\to\mathbb{R}$ dada por
+    \begin{align*}
+      F(x,y)=\begin{cases}
+        1, &\text{ se } x=y \text{,} \\
+        -1, &\text{ se } x=y+1,\\
+        0, &\text{ no outro caso.}
+      \end{cases}
+    \end{align*}
+    E sejam $\nu$ e $\mu$ as medidas contadoras no $\cali{P}(\mathbb{Z}^{+})$.\\
+    Note que
+    \begin{align*}
+      \int_{(\mathbb{Z}^{+})^2}|F(x,y)|\,d(\mu\times\nu)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}|F(n,m)|=1+\sum_{n=2}^{\infty}2=+\infty.
+    \end{align*}
+    Pelo que temos que $F$ não é $\mu\times\nu$ integrável.\\
+    Agora vamos ver as integrais iteradas.\\
+    Temos que
+    \begin{align*}
+      f(x)=\int_{\mathbb{Z}^{+}}F_x\,d\nu=\sum_{m=1}^{\infty}F(x,m)= 
+      \begin{cases}
+        1, &\text{ se } x=1 \text{,} \\
+        0, &\text{ no outro caso.}
+      \end{cases}
+    \end{align*}
+    Por outro lado
+    \begin{align*}
+      g(y)=\int_{\mathbb{Z}^{+}}F^y\,d\mu=\sum_{n=1}^{\infty}F(n,y)=0.
+    \end{align*}
+    Portanto, temos que
+    \begin{align*}
+      1=\sum_{n=1}^{\infty}f(n)=\int_{\mathbb{Z}^{+}}f\,d\mu\neq \int_{\mathbb{Z}^{+}}g\,d\nu=\sum_{m=1}^{\infty}g(m)=0.
+    \end{align*}
+  \end{enumerate}
+  \end{solution}
+\end{homeworkProblem}

@@ -1,0 +1,67 @@
+\begin{homeworkProblem}[2]
+  Dê um exemplo de medida $\mu$ (necessariamente não $\sigma$-finita) para a qual existem duas medidas produto $\mu \times \mu$ distintas.
+  \begin{solution}
+    Antes de verificar o exercício, vamos a considerar a seguinte afirmação.\\
+    Seja $X=[0,1]^{2}$ e $m$ a medida de Lebesgue. Denotamos $D:=\left\{ (x,x):x\in[0,1] \right\}$. Vamos verificar que $m(D)=0$.\\
+    Note que dado $n\in\mathbb{Z}^{+}$ temos que
+    \begin{align*}
+      D\subseteq \bigcup_{k=0}^{n-1}\left[ \frac{k}{n},\frac{k+1}{n} \right]\times \left[ \frac{k}{n},\frac{k+1}{n} \right].
+    \end{align*}
+    Onde
+    \begin{align*}
+      m\left( \bigcup_{k=0}^{n-1}\left[ \frac{k}{n},\frac{k+1}{n} \right]\times \left[ \frac{k}{n},\frac{k+1}{n} \right] \right)\leq \sum_{k=0}^{n-1}m\left( \left[ \frac{k}{n},\frac{k+1}{n} \right]\times \left[ \frac{k}{n},\frac{k+1}{n} \right] \right)\leq \sum_{k=0}^{n-1}\frac{1}{n^{2}}\leq \frac{1}{n}.
+    \end{align*}
+    Portanto, temos que
+    \begin{align*}
+      m(D)\leq m\left( \bigcup_{k=0}^{n-1}\left[ \frac{k}{n},\frac{k+1}{n} \right]\times \left[ \frac{k}{n},\frac{k+1}{n} \right]\right)\leq \frac{1}{n},\quad\text{para todo }n\in\mathbb{Z}^{+}.
+    \end{align*}
+    Assim, podemos garantir que $m(D)=0$.\\
+    Sendo assim, considere $X=[0,1]$, $\cali{A}=\cali{B}_{[0,1]}$ e $\mu$ dada por
+    \begin{align*}
+      \mu(A)=\begin{cases}
+        0, &\text{ se } m(A)=0 \text{,} \\
+        +\infty, &\text{ se } m(A)>0.
+      \end{cases}
+    \end{align*}
+    Considere $m_2=m\times m$ a medida de Lebesgue no $[0,1]^{2}$. Definimos
+    \begin{align*}
+      \nu_1(A)= 
+      \begin{cases}
+        0, &\text{ se } m_2(A)=0 \text{,} \\
+        +\infty, &\text{ se } m_2(A)>0 .
+      \end{cases}
+    \end{align*}
+    E considere
+    \begin{align*}
+      \nu_2(A)=\nu_1(A)+m(\left\{ x:(x,x)\in A \right\}).
+    \end{align*}
+    Note que ambas são medidas $\mu\times\mu$.\\
+    Sejam $A,B\in\cali{A}$.
+    \begin{itemize}
+      \item Se $m(A)=0$ ou $m(B)=0$ (sem perdida de generalidade suponha $m(A)=0$), temos que $m_2(A\times B)=0$, logo $\nu_1(A\times B)=0=\mu(A)\mu(B)$.\\
+        Por outro lado, note que 
+        \begin{align*}
+          \nu_2(A\times B)=\nu_1(A)+m(\left\{ x:(x,x)\in A\times B \right\})\leq m(A)=0=\mu(A)\mu(B).
+        \end{align*}
+      \item Se $m(A),m(B)>0$, temos que $m_2(A\times B)=m(A)m(B)>0$, logo temos que $\nu_1(A\times B)=+\infty=\mu(A)\mu(B)$.\\
+        Por outro lado, note que
+        \begin{align*}
+          \nu_2(A\times B)=\nu_1(A\times B)+m(\left\{ x:(x,x)\in A\times B \right\})=+\infty=\mu(A)\mu(B).
+        \end{align*}
+    \end{itemize}
+    Pelo que temos que em geral
+    \begin{align*}
+      \nu_1(A\times B)=\nu_2(A\times B)=\mu(A)\mu(B).
+    \end{align*}
+    Assim, vamos ver que $\nu_1\neq\nu_2$.\\
+    Observe que como $m_2(D)=0$, temos que
+    \begin{align*}
+      \nu_1(D)=0.
+    \end{align*}
+    Por outro lado
+    \begin{align*}
+      \nu_2(D)=\nu_1(D)+m(\left\{ x:(x,x)\in D \right\})=0+m([0,1])=1.
+    \end{align*}
+    Pelo que podemos concluir o exercício.
+  \end{solution}
+\end{homeworkProblem}

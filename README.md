@@ -25,10 +25,13 @@ Repositorio para subir trabajos o talleres de la U :p.
   - [Exercícios](<./Medida-Br/Lista4/Exercícios Medida 4.pdf>) 
   - [Solução](<./Medida-Br/Lista4/Tex/Lista 4 Medida-Br.pdf>) 
 
-- Lista 4.
+- Lista 5.
   - [Exercícios](<./Medida-Br/Lista5/Exercícios Medida 5.pdf>) 
-  - [Solução](<./Medida-Br/Lista5/Tex/main.pdf>) 
+  - [Solução](<./Medida-Br/Lista5/Tex/Lista 5 Medida-Br.pdf>) 
 
+- Lista 6.
+  - [Exercícios](<./Medida-Br/Lista5/Exercícios Medida 6.pdf>) 
+  - [Solução](<./Medida-Br/Lista5/Tex/Lista 6 Medida-Br.pdf>) 
 </details>
 
 <details>
@@ -42,6 +45,8 @@ Repositorio para subir trabajos o talleres de la U :p.
   - [Exercícios](<./EDO/Lista4/Exercicios4.pdf>) 
   - [Solução](<./EDO/Lista4/Tex/Lista 4 EDO.pdf>) 
 
+- Seminario.
+  - [Presentación]( <./EDO/Seminario/Beamer/main.pdf>)  
 </details>
 
 <details>

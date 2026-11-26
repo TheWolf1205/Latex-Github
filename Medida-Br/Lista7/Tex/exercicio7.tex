@@ -1,0 +1,51 @@
+\begin{homeworkProblem}[7]
+  Mostre que 
+  \begin{enumerate}[a)]
+    \item toda função real continuamente diferencial em $[a,b]$ está em $BV[a,b]$. 
+    \item se $f:\mathbb{R}\to\mathbb{C}$ é Lipschitz-contínua, ou seja, existe $M>0$ tal que $|f(y)-f(x)|<M|y-x|$ para quaisquer $x,y$, então $f$ é absolutamente contínua e $|f^{\prime}|\leq M$ q.t.p. 
+  \end{enumerate}
+  \begin{solution}
+  \begin{enumerate}[a)]
+    \item Seja $f\in C^{1}([a,b])$, logo $f^{\prime}\in C([a,b])$, assim, temos que como $[a,b]$ é compacto, existe $M>0$ tal que $|f^{\prime}(x)|\leq M$ para todo $x\in[a,b]$, logo usando o Teorema Fundamental do Cálculo temos que
+      \begin{align*}
+        f(y)-f(x)=\int_{x}^{y}f^{\prime}(t)\,dt.
+      \end{align*}
+      Portanto
+      \begin{align*}
+        |f(y)-f(x)|=\left| \int_{x}^{y}f^{\prime}(t)\,dt \right|\leq \int_{x}^{y}|f^{\prime}(t)|\,dt\leq M|y-x|.
+      \end{align*}
+      Assim dado $y\in [a,b]$ temos que se definimos $I(x)=x$ se satisfaz que 
+      \begin{align*}
+        T_f(x)=\sup\left\{ \sum_{j=1}^{n}|f(x_j)-f(x_{j-1})| \right\}\leq\sup\left\{ \sum_{j=1}^{\infty}M|x_{j}-x_{j-1}| \right\}\leq T_{I}(x).
+      \end{align*}
+      Portanto, usando o item $a)$ temos que $I$ é de variação limitada no $[a,b]$, segue-se que  
+      \begin{align*}
+        \lim_{x \to b}T_{f}(x)\leq \lim_{x \to b}T_{I}(x)<+\infty.
+      \end{align*}
+      Pelo que podemos garantir que $f$ está em $BV[a,b]$.\\
+    \item Dado $\epsilon>0$ seja $\delta=\frac{\epsilon}{M}$, note que se $(a_1,b_1),\cdots,(a_n,b_)$ são intervalos disjuntos tais que $\sum_{j=1}^{n}b_j-a_j<\frac{\epsilon}{M}$, temos que pela condição de Lipschitz se satisfaz que
+      \begin{align*}
+        \sum_{j=1}^{n}|f(b_j)-f(a_j)|\leq\sum_{j=1}^{n}M(b_j-a_j)<M\frac{\epsilon}{M}=\epsilon.
+      \end{align*}
+      Pelo que temos que $f$ é AC.\\
+      Agora, note que definindo $\mu_{f}((a,b))=f(b)-f(a)$, temos que
+      \begin{align*}
+        |\mu_{F}((a,b))|=|f(b)-f(a)|\leq M(b-a)\leq Mm((a,b)).
+      \end{align*}
+      Pelo que temos que $\mu_f<< m$ com $m$ a medida de Lebesgue.\\
+      Assim, note que dado $k\in\mathbb{Z}^{+}$, restringindo $\mu_{f}\big|_{[-k,k]}$ temos que como o intervalo $[-k,k]$ é compacto, então $\mu_{f}\big|_{[-k,k]}$ é uma medida finita, logo pelo Teorema de Radon-Nikodym existe uma função $g\in L^{1}([-k,k],m)$ tal que
+      \begin{align*}
+        f(b)-f(a)=\mu_f((a,b))=\int_{a}^{b}g(t)\,dt.
+      \end{align*}
+      Assim, se pegamos $x\in (-k,k)$, temos que como $g\in L^{1}([-k,k],m)$, usando o Teorema de diferenciação de Lebesgue se cumpre que
+      \begin{align*}
+        f^{\prime}(x)=\lim_{r \to 0}\frac{f(x-r)-f(x+r)}{2r}=\lim_{r \to 0}\frac{1}{2r}\int_{x-r}^{x+r}g(t)\,dt=g(x).
+      \end{align*}
+      Pelo que temos que como $g$ está definida em quase todo ponto $x\in[-k,k]$, então $f^{\prime}$ existe e está bem definida em quase todo $x\in[-k,k]$, logo como isto se satisfaz para todo $k\in\mathbb{Z}^{+}$ temos que $f^{\prime}$ está bem definida em quase toda parte. Alem disso, usando a condição de Lipschitz temos que
+      \begin{align*}
+        |f^{\prime}(x)|=\lim_{h \to 0}\left| \frac{f(x+h)-f(x)}{h} \right|\leq \lim_{h \to 0}M=M.
+      \end{align*}
+      O que nos permite concluir o exercício.
+  \end{enumerate} 
+  \end{solution}
+\end{homeworkProblem}

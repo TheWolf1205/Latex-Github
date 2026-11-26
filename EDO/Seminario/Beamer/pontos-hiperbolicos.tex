@@ -2,6 +2,7 @@
   \begin{block}{Definição}
     Dizemos que $p$ é uma singularidade hiperbólica quando nenhum autovalor de $A=Df(p)$ tem parte real nula.      
   \end{block}
+  \pause
   \begin{center}
     \includegraphics[scale=0.35]{figuras/EDO.png}
   \end{center}
@@ -16,7 +17,9 @@
   \begin{align*}
     x(t)=e^{tA}x_0,\quad\text{para todo }t\in\mathbb{R}.
   \end{align*}
+  \pause
   Alem disso, em geral, temos que existem $\{v_1,v_2,\cdots,v_n\}\subseteq\mathbb{R}^{n}$ vetores da base de Jordan para $A$ associados a seus autovalores.\\
+  \pause
   \begin{block}{Definição}
     Chamamos $E^s$ ao \textbf{espaço estável} dado por
     \begin{align*}
@@ -41,8 +44,11 @@
 
 \begin{frame}{}
   O quê significa isto?\\
+  \pause
   Se $x_0\in E^s$, então $e^{tA}x_0\to 0$ quando $t\to +\infty$.\\
+  \pause
   Se $x_0\in E^u$, então $e^{tA}x_0\to 0$ quando $t\to -\infty$.\\
+  \pause
   Alem disso, definindo $\alpha_s=\min\left\{ |Re\lambda|:Re\lambda<0 \right\}$ temos que para cada $x\in E^s$ se satisfaz que
   \begin{align*}
     \norm{e^{tA}x}\leq ce^{-\alpha_st}\norm{x},\quad t\geq 0.

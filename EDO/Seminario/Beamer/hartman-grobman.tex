@@ -5,7 +5,7 @@
       x^{\prime}=f(x),\quad x\in U\subseteq\mathbb{R}^{n},
     \end{align*}
     um sistema autónomo com $f\in C^{1}(U,\mathbb{R}^{n})$.\\
-    Seja $p\in U$ singularidade hiperbólica do sistema. Então, existem vizinhanças $V$ de $p$, $W$ de $0\in\mathbb{R}^{n}$ e um homeomorfismo $h:V\to W$ tal que
+    Seja $p\in U$ singularidade hiperbólica do sistema. \pause Então, existem vizinhanças $V$ de $p$, $W$ de $0\in\mathbb{R}^{n}$ e um homeomorfismo $h:V\to W$ tal que
     \begin{enumerate}
       \item $h(p)=0$.
       \item Se $\phi$ é o sistema dinámico de $x^{\prime}=f(x)$ e considerando $y^{\prime}=Ay$ com $A=Df(p)$, então
@@ -27,6 +27,7 @@
     \end{enumerate}
     Portanto, sem perdida de generalidade, vamos supor  que $p=0$.
   \end{block}
+  \pause
   \begin{block}{}
     Definindo $A=Df(0)$ e $r(x)=f(x)-Ax$, temos que
     \begin{enumerate}
@@ -46,6 +47,7 @@
       \item $\lim_{x \to 0}r(x)=0$.
       \item $\lim_{x \to 0}Dr(x)=0$.
     \end{enumerate}
+    \pause
     Assim, dado $\epsilon>0$ temos que existe $\delta>0$ tal que se $\norm{x}<\delta$, então $\norm{Dr(x)}<\epsilon$. Logo pela Desigualdade do Valor Meio temos que se $x,y\in B_{\delta}(0)$, então
     \begin{equation}\label{eq:r-lip}
       \norm{r(x)-r(y)}<\epsilon\norm{x-y}
@@ -102,10 +104,11 @@
     \end{align*}
     Tem solução global. Segue-se que, definimos $g^{t}$ ao fluxo de $x^{\prime}=g(x)$.\\
   \end{block}
+  \pause
   \begin{block}{Corolario 9.11}
     Existem $C>0$ e $M>0$ dependentes só de $\norm{A}$, tais que $g^{t}-e^{tA}$ é $C\delta$-Lipschitz e se satisfaz que
     \begin{align*}
-      \sup_{x\in\mathbb{R}^{n}}\left| g^{t}(x)-e^{tA}x \right|\leq M\delta,\quad\text{para todo }t\in[0\leq 1].
+      \sup_{x\in\mathbb{R}^{n}}\left| g^{t}(x)-e^{tA}x \right|\leq M\delta,\quad\text{para todo }t\in[0,1].
     \end{align*}
   \end{block} 
 \end{frame}
@@ -150,7 +153,7 @@
   \begin{block}{}
     Logo, fazendo ums cálculos, temos que
     \begin{align*}
-      \sup\left\{ H(x)-x:x\in\mathbb{R}^{n} \right\}\leq e^{\norm{A}}(N+M)<+\infty.
+      \sup\left\{ \norm{H(x)-x}:x\in\mathbb{R}^{n} \right\}\leq e^{\norm{A}}(N+M)<+\infty.
     \end{align*}
     Logo, pela unicidade do Teorema 9.13, tems que $H=h$.\\
     Por último, como $g(x)=f(x)$ numa vizinhança $V$ de $0$, temos que $h\big|V$ é uma conjugação topológica local dos sistemas $x^{\prime}=f(x)$ e $y^{\prime}=Ay$ com $A=Df(0)$. 

@@ -1,0 +1,60 @@
+\begin{homeworkProblem}[5]
+  Sejam $F$, $G$ funções de variação limitada normalizadas e suponha que $F$ e $G$ não tenham pontos de descontinuidade em comum no intervalo $[a,b]$. Mostre a fórmula de integração por partes
+  \begin{align*}
+    \int_{[a,b]}F\,dG+\int_{[a,b]}G\,dF=F(b)G(b)-\lim_{x \to a^{-}}F(x)\cdot \lim_{x \to a^{-}}G(x).
+  \end{align*}
+  \begin{solution}
+    Antes de mostrar o exercício, vamos mostrar que
+    \begin{equation}\label{eq:5-limiteG}
+      \int_{[a,b]}G(x^{-})\,dF=\int_{[a,b]}G(x)\,dF.
+    \end{equation}
+    Para isto, denote $D=\left\{ x\in[a,b]: G(x^{-})\neq G(x)\right\}$. Observe que como $G$ é de variação limitada normalizada, temos que o conjunto $D_{G}$ de descontinuidades de $G$ é enumerável, logo como $D\subseteq D_G$, temos que $D$ é enumerável. Sendo assim, suponha $y\in D$ e note que usando a regularidade de $\mu_F$ temos que
+    \begin{align*}
+      \mu_F(\left\{ y \right\})=\lim_{\epsilon \to 0}\mu_F((y-\epsilon,y])=\lim_{\epsilon \to 0}F(y)-F(y-\epsilon).
+    \end{align*}
+    Logo, como $F$ e $G$ não tem pontos de descontinuidade em comum, temos que $y\notin D_{F}$, logo
+    \begin{align*}
+      \mu_F(\left\{ y \right\})=\lim_{\epsilon \to 0}F(y)-F(y-\epsilon)=0.
+    \end{align*}
+    Segue-se que como $D$ é enumerável, então 
+    \begin{align*}
+      \mu_{F}(D)=\mu_{F}\left( \bigcup_{y\in D}\left\{ y \right\} \right)\leq \sum_{y\in D}\mu_F(\left\{ y \right\})=0.
+    \end{align*}
+    Logo, usando que $\mu_{F}(D)=0$, podemos garantir que
+    \begin{align*}
+      \int_{[a,b]}G(x^{-})\,dF=\int_{[a,b]\setminus D}G(x^{-})\,dF+\int_{D}G(x^{-})\,dF
+      =&\int_{[a,b]\setminus D}G(x)\,dF+\int_{D}G(x)\,dF\\
+      =&\int_{[a,b]}G(x)\,dF.
+    \end{align*}
+    Similarmente, se pode mostrar que
+    \begin{equation}\label{eq:5-limiteF}
+      \int_{[a,b]}F(x^{-})\,dG=\int_{[a,b]}F(x)\,dG.
+    \end{equation}
+    Assim, vamos fazer a prova do exercício.\\
+    Note que pelo teorema de Tonelli e usando \eqref{eq:5-limiteG} nos temos que
+    \begin{align*}
+      \mu_{F}\times\mu_{G}\left( \left\{ (x,y)\in\mathbb{R}^{2}:a\leq x\leq y\leq b \right\} \right)=&\int_{\left\{ (x,y)\in\mathbb{R}^{2}:a\leq x\leq y\leq b \right\}}\,d(\mu_{F}\times\mu_G)\\
+      =&\int_{a}^{b}\int_{x}^{b}\,d\mu_{G}\,d\mu_{F}\\
+      =&\int_{a}^{b}\mu_{G}([x,b])\,d\mu_{F}\\
+      =&\int_{a}^{b}G(b)-G(x^{-})\,d\mu_F\\
+      =&G(b)\int_{a}^{b}\,d\mu_F-\int_{a}^{b}G(x^{-})\,d\mu_F\\
+      =&G(b)\mu_F([a,b])-\int_{a}^{b}G\,d\mu_F\\
+      =&G(b)F(b)-G(b)F(-a)-\int_{a}^{b}G\,d\mu_F.
+    \end{align*}
+    Por outro lado usando Tonelli e \eqref{eq:5-limiteF} obtemos similarmente que
+    \begin{align*} 
+      \mu_{F}\times\mu_{G}\left( \left\{ (x,y)\in\mathbb{R}^{2}:a\leq x\leq y\leq b \right\} \right)=&\int_{\left\{ (x,y)\in\mathbb{R}^{2}:a\leq x\leq y\leq b \right\}}\,d(\mu_{F}\times\mu_G)\\
+      =&\int_{a}^{b}\int_{a}^{y}\,d\mu_F\,d\mu_G\\
+      =&F(a^{-})G(a^{-})-F(a^{-})G(b)+\int_{a}^{b}F\,dG.
+    \end{align*}
+    Daí, segue-se que
+    \begin{align*}
+      0=&\int_{[a,b]}F\,dG+\int_{[a,b]}G\,dF+F(a^{-})G(a^{-})+F(a^{-})G(b)-F(b)G(b)-F(a^{-})G(b)\\
+      =&\int_{[a,b]}F\,dG+\int_{[a,b]}G\,dF+F(a^{-})G(a^{-})-F(b)G(b).
+    \end{align*}
+    O que nos permite concluir que
+    \begin{align*}
+      \int_{[a,b]}F\,dG+\int_{[a,b]}G\,dF=F(b)G(b)-\lim_{x \to a^{-}}F(x)\cdot\lim_{x \to a^{-}}G(x).
+    \end{align*}
+  \end{solution}
+\end{homeworkProblem}

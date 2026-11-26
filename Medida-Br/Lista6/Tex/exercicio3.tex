@@ -1,0 +1,21 @@
+\begin{homeworkProblem}[3]
+  Denote por $\cali{B}_X$ a $\sigma$-álgebra de Borel de um espaço topológico $X$. Mostre que $\cali{B}_{\mathbb{R}} \otimes \cali{B}_{\mathbb{R}} = \cali{B}_{\mathbb{R}^2}$.
+  \begin{solution}
+    Note que dados $U,V\in\tau_{\mathbb{R}}$ temos que $U\times V\in\tau_{\mathbb{R}^{2}}$, logo como $\cali{B}_{\mathbb{R}}$ é a topologia gerada pelos abertos de $\tau_{\mathbb{R}}$, se pode concluir que
+    \begin{align*}
+      \cali{B}_{\mathbb{R}}\otimes\cali{B}_{\mathbb{R}}\subseteq \cali{B}_{\mathbb{R}^{2}}.
+    \end{align*}
+    Por outro lado, lembre que dado um aberto $W\in \mathbb{R}^{2}$, temos que existem sequências $\{U_n\}_{n\in\mathbb{Z}^{+}}, \{V_n\}_{n\in\mathbb{Z}^{+}}\subseteq \tau_{\mathbb{R}}$ tais que
+    \begin{align*}
+      W=\bigcup_{n\in\mathbb{Z}^{+}}U_n\times V_n.
+    \end{align*}
+    Mas $U_n\times V_n\in\cali{B}_{\mathbb{R}}\otimes\cali{B}_{\mathbb{R}}$ para todo $n\in\mathbb{Z}^{+}$ e como $\cali{B}_{\mathbb{R}}\otimes\cali{B}_{\mathbb{R}}$ é uma $\sigma$-álgebra, temos que $W=\bigcup_{n\in\mathbb{Z}^{+}}U_n\times V_n\in \cali{B}_{\mathbb{R}}\otimes\cali{B}_{\mathbb{R}}$. Portanto
+    \begin{align*}
+      \cali{B}_{\mathbb{R}^{2}}\subseteq \cali{B}_{\mathbb{R}}\otimes\cali{B}_{\mathbb{R}}.
+    \end{align*}
+    Assim, podemos concluir que
+    \begin{align*}
+      \cali{B}_{\mathbb{R}}\otimes\cali{B}_{\mathbb{R}}=\cali{B}_{\mathbb{R}^{2}}.
+    \end{align*}
+  \end{solution}
+\end{homeworkProblem}
