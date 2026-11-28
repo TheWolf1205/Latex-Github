@@ -32,6 +32,10 @@ Repositorio para subir trabajos o talleres de la U :p.
 - Lista 6.
   - [Exercícios](<./Medida-Br/Lista5/Exercícios Medida 6.pdf>) 
   - [Solução](<./Medida-Br/Lista5/Tex/Lista 6 Medida-Br.pdf>) 
+
+- Lista 7.
+  - [Exercícios](<./Medida-Br/Lista5/Exercícios Medida 7.pdf>) 
+  - [Solução](<./Medida-Br/Lista5/Tex/Lista 7 Medida-Br.pdf>) 
 </details>
 
 <details>

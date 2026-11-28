@@ -1,6 +1,81 @@
-\begin{homeworkProblem}[Seção X]
-  Pregunta
+\begin{homeworkProblem}[8]
+  Sejam $f:[a,b]\to\mathbb{R}$ e $F(x)=x+if(x)$. Considerando a imagem de $F$ como uma curva em $\mathbb{C}$, definimos seu comprimento $L$ como o supremo dos comprimentos de linhas poligonais ligando pontos desta curva.
+  \begin{enumerate}[a)]
+    \item Verifique que $L$ é a variação total de $F$ em $[a,b]$.
+    \item Se $f$ é absolutamente contínua, mostre que $L=\int_{a}^{b}\sqrt{1+f^{\prime}(x)^{2}}\,dx$. 
+  \end{enumerate}
   \begin{solution}
-    XXX  
+  \begin{enumerate}[a)]
+    \item Sabemos que o comprimento da linha que conecta os pontos $a$ e $b$ é $|F(b)-F(a)|$, portanto, em geral, temos que $L$ se pode descrever como 
+      \begin{align*}
+        L=\sup\left\{ \sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|:a=x_0<x_1<\cdots<x_n=b \right\}=T_{F}(b).
+      \end{align*}
+      Considerando que $T_F(a)=0$.
+    \item Seja $\epsilon>0$, então sabemos que existem $a=x_0<x_1<\cdots<x_n=b$ tais que usando o item anterior satisfazem que
+      \begin{equation}
+        L\leq \sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|+\epsilon.
+      \end{equation}
+      Logo temos que
+      \begin{align*}
+        L\leq \sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|+\epsilon\leq \sum_{j=1}^{n}|x_j-x_{j-1}+i(f(x_j)-f(x_{j-1}))|+\epsilon.
+      \end{align*}
+      Agora, note que como $f$ é absolutamente contínua, sabemos que
+      \begin{align*}
+        f(x_j)-f(x_{j-1})=\int_{x_{j-1}}^{x_j}f^{\prime}(t)\,dt.
+      \end{align*}
+      Segue-se que
+      \begin{align*}
+        L\leq\sum_{j=1}^{n}|x_j-x_{j-1}+i(f(x_j)-f(x_{j-1}))|+\epsilon
+        \leq& \sum_{j=1}^{n}\left| \int_{x_{j-1}}^{x_j}1+if^{\prime}(t)\,dt \right|+\epsilon\\
+        \leq& \sum_{j=1}^{n}\int_{x_{j-1}}^{x_j}\left| 1+if^{\prime}(t) \right|\,dt+\epsilon\\
+        \leq& \int_{a}^{b}\sqrt{1+f^{\prime}(x)^{2}}\,dx+\epsilon.
+      \end{align*}
+      Logo como o anterior é valido para todo $\epsilon>0$ temos que
+      \begin{align*}
+        L\leq \int_{a}^{b}\sqrt{1+f^{\prime}(x)^{2}}\,dx.
+      \end{align*}
+      Agora, note que como $F(x)=x+if(x)$ onde $x$ e $f(x)$ são absolutamente contínuas no intervalo $[a,b]$, temos que $F$ é absolutamente contínua no $[a,b]$. Logo isto é equivalente a que
+      \begin{align*}
+        F(x)-F(a)=\int_{a}^{x}F^{\prime}(t)\,dt,\quad\text{para todo }x\in[a,b].
+      \end{align*}
+      Com $F^{\prime}\in L^{1}([a,b])$. Assim, usando o exercício $5$ da lista $2$ temos que dado $\epsilon>0$ existe uma função $\phi$ simples tal que
+      \begin{align*}
+        \int_{a}^{b}|F^{\prime}-\phi|\,dt<\frac{\epsilon}{2}.
+      \end{align*}
+      Sem perdida de generalidade, suponha
+      \begin{align*}
+        \phi=\sum_{j=1}^{n}c_j\chi_{I_j}.
+      \end{align*}
+      Onde os $I_j$ são intervalos disjuntos que fazem uma partição de $[a,b]$, isto é que $I_1=(a,x_1),I_2=(x_1,x_2),\cdots,I_n=(x_{n-1},b)$.\\
+      Note que usando o anterior e a desigualdade triangular temos que
+      \begin{align*}
+        \left| F(x_j)-F(x_{j-1}) \right|=\left| \int_{x_{j-1}}^{x_j}F^{\prime}(t)\,dt \right|
+        \geq& \left| \int_{x_{j-1}}^{x_j}\phi(t)\,dt \right|-\left| \int_{x_{j-1}}^{x_j}F^{\prime}(t)-\phi(t)\,dt \right|\\
+        \geq& \left| \int_{x_{j-1}}^{x_{j}}\phi(t)\,dt \right|-\epsilon\\
+        \geq& |c_j|(x_{j}-x_{j-1})-\frac{\epsilon}{2}.
+      \end{align*}
+      Portanto, temos que
+      \begin{align*}
+        \sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|\geq \sum_{j=1}^{n}|c_j|(x_{j}-x_{j-1})-\frac{\epsilon}{2}\geq \int_{a}^{b}|\phi(t)|\,dt-\frac{\epsilon}{2}.
+      \end{align*}
+      Assim, usando a desigualdade triangular temos que
+      \begin{align*}
+        \sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|\geq \int_{a}^{b}|\phi(t)|\,dt - \frac{\epsilon}{2}
+        \geq& \int_{a}^{b}|F^{\prime}(t)|\,dt-\int_{a}^{b}|F^{\prime}(t)-\phi(t)|\,dt-\frac{\epsilon}{2}\\
+        \geq& \int_{a}^{b}|F^{\prime}(t)|\,dt -\epsilon.
+      \end{align*}
+      O que implica que
+      \begin{align*}
+        L\geq \sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|\geq \int_{a}^{b}\sqrt{1+f^{\prime}(x)^{2}}\,dx-\epsilon.
+      \end{align*}
+      Logo como o anterior é valido para todo $\epsilon>0$ temos que
+      \begin{align*}
+        L\geq \int_{a}^{b}\sqrt{1+f^{\prime}(x)^{2}}\,dx.
+      \end{align*}
+      O que nos permite concluir que
+      \begin{align*}
+        L = \int_{a}^{b}\sqrt{1+f^{\prime}(x)^{2}}\,dx.
+      \end{align*}
+  \end{enumerate}
   \end{solution}
 \end{homeworkProblem}
